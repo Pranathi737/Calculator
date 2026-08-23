@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>NovaCalc | Advanced Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator" aria-label="Advanced calculator">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">✦</span><div><strong>NovaCalc</strong><small>precision, reimagined</small></div></div>
+        <div class="top-actions">
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">☀</button>
+          <button class="mode-switch" id="mode-toggle" type="button" aria-pressed="false"><span>Basic</span><b>Scientific</b></button>
+        </div>
+      </header>
+
+      <div class="display-card" aria-live="polite">
+        <div class="display-meta"><span id="display-mode">BASIC MODE</span><span id="memory-indicator" class="memory-indicator hidden">M&nbsp; ACTIVE</span></div>
+        <div class="expression" id="expression">0</div>
+        <div class="display-divider"></div>
+        <div class="result" id="result">0</div>
+        <div class="error-message" id="error-message" role="alert"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="memory-row" aria-label="Memory functions">
+          <button class="memory-button" data-action="memory-clear" type="button">MC</button>
+          <button class="memory-button" data-action="memory-recall" type="button">MR</button>
+          <button class="memory-button" data-action="memory-add" type="button">M+</button>
+          <button class="memory-button" data-action="memory-subtract" type="button">M−</button>
+        </div>
+        <button class="copy-button" id="copy-result" type="button"><span>▣</span> Copy result</button>
+      </div>
+
+      <div class="scientific-panel" id="scientific-panel" aria-hidden="true">
+        <div class="scientific-head"><span>Scientific functions</span><button class="angle-toggle" id="angle-toggle" type="button" aria-label="Toggle angle unit"><b>DEG</b><i>RAD</i></button></div>
+        <div class="scientific-grid">
+          <button data-value="sin(" type="button">sin</button><button data-value="cos(" type="button">cos</button><button data-value="tan(" type="button">tan</button><button data-value="asin(" type="button">sin⁻¹</button><button data-value="acos(" type="button">cos⁻¹</button><button data-value="atan(" type="button">tan⁻¹</button>
+          <button data-value="log(" type="button">log</button><button data-value="ln(" type="button">ln</button><button data-value="√(" type="button">√</button><button data-value="^2" type="button">x²</button><button data-value="^3" type="button">x³</button><button data-value="^" type="button">xʸ</button>
+          <button data-value="1/" type="button">1/x</button><button data-value="π" type="button">π</button><button data-value="e" type="button">e</button><button data-value="!" type="button">x!</button><button data-value="(" type="button">(</button><button data-value=")" type="button">)</button>
+        </div>
+      </div>
+
+      <div class="keypad" aria-label="Calculator keypad">
+        <button class="clear key-wide" data-action="clear" type="button">AC</button><button class="delete" data-action="delete" type="button" aria-label="Delete last character">⌫</button><button class="operator" data-value="÷" type="button">÷</button>
+        <button data-value="7" type="button">7</button><button data-value="8" type="button">8</button><button data-value="9" type="button">9</button><button class="operator" data-value="×" type="button">×</button>
+        <button data-value="4" type="button">4</button><button data-value="5" type="button">5</button><button data-value="6" type="button">6</button><button class="operator" data-value="−" type="button">−</button>
+        <button data-value="1" type="button">1</button><button data-value="2" type="button">2</button><button data-value="3" type="button">3</button><button class="operator" data-value="+" type="button">+</button>
+        <button class="zero" data-value="0" type="button">0</button><button data-value="." type="button">.</button><button class="percent" data-value="%" type="button">%</button><button class="equals" data-action="equals" type="button">=</button>
+      </div>
+      <p class="shortcut-hint"><span>↵</span> press Enter to calculate <span>•</span> <span>⌘</span> keyboard ready</p>
+    </section>
+
+    <aside class="history-panel" id="history-panel">
+      <div class="history-header"><div><span class="eyebrow">YOUR TRAIL</span><h2>Calculation history</h2></div><button class="icon-button" id="clear-history" type="button" aria-label="Clear history" title="Clear history">⌫</button></div>
+      <div class="history-list" id="history-list"><div class="empty-history"><span>◌</span><p>No calculations yet</p><small>Your solved expressions will appear here.</small></div></div>
+      <div class="history-footer"><span id="history-count">0 calculations</span><span class="status-dot"></span><span>saved locally</span></div>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
